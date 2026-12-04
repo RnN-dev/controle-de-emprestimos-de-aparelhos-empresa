@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Controle de Empréstimos</title>
+  <link rel="stylesheet" href="/estilo.css">
+  <script type="module" src="/app.js"></script>
+  <script src="/painel.js" type="module"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <h1>Controle de Empréstimos</h1>
+        <p>Cadastre os equipamentos e acompanhe as devoluções.</p>
+      </div>
+      <a href="/docs">Testar API</a>
+    </header>
+
+    <dl class="resumo">
+      <div><dt>Disponíveis</dt><dd id="disponiveis">—</dd></div>
+      <div><dt>Emprestados</dt><dd id="emprestados">—</dd></div>
+      <div><dt>Em atraso</dt><dd id="atrasados">—</dd></div>
+    </dl>
+    <p id="aviso" role="status" aria-live="polite"></p>
+
+    <div class="formularios">
+      <form id="cadastro">
+        <h2>Novo equipamento</h2>
+        <label>Nome <input name="nome" maxlength="100" placeholder="Notebook Dell" required></label>
+        <label>Patrimônio <input name="patrimonio" maxlength="100" placeholder="NOTE-001" required></label>
+        <label>Categoria <input name="categoria" maxlength="100" placeholder="Notebook" required></label>
+        <button>Cadastrar</button>
+      </form>
+      <form id="retirada">
+        <h2>Registrar empréstimo</h2>
+        <label>Equipamento <select name="equipamento" required><option value="">Selecione</option></select></label>
+        <label>Responsável <input name="responsavel" maxlength="100" required></label>
+        <label>Prazo de devolução <input name="prazo" type="date" required></label>
+        <button>Emprestar</button>
+      </form>
+    </div>
+
+    <section class="painel" aria-labelledby="historico-titulo">
+      <div class="secao-topo">
+        <h2 id="historico-titulo">Histórico de empréstimos</h2>
+        <label>Status
+          <select id="filtro">
+            <option value="">Todos</option>
+            <option value="em_aberto">No prazo</option>
+            <option value="atrasado">Atrasados</option>
+            <option value="devolvido">Devolvidos</option>
+          </select>
+        </label>
+      </div>
+      <div class="tabela">
+        <table aria-labelledby="historico-titulo">
+          <thead><tr><th>Equipamento</th><th>Responsável</th><th>Retirada</th><th>Prazo</th><th>Status</th><th>Ação</th></tr></thead>
+          <tbody id="historico"></tbody>
+        </table>
+        <p id="historico-vazio" hidden>Nenhum empréstimo nessa lista.</p>
+      </div>
+    </section>
+
+    <section class="painel" aria-labelledby="inventario-titulo">
+      <h2 id="inventario-titulo">Inventário</h2>
+      <ul id="inventario"></ul>
+      <p id="inventario-vazio" hidden>Cadastre um equipamento pra começar.</p>
+    </section>
+  </main>
+</body>
+</html>

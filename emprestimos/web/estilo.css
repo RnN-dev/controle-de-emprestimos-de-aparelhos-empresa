@@ -1,0 +1,41 @@
+:root {
+  color-scheme: light;
+  font: 16px/1.5 "Segoe UI", system-ui, sans-serif;
+  color: #172d28;
+  background: #f0f5f1;
+  --verde: #145c45;
+  --borda: #d6e1d9;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { width: min(1040px, calc(100% - 32px)); margin: 36px auto 60px; }
+header, .secao-topo { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+h1, h2, p { margin: 0; }
+h1 { font-size: clamp(1.65rem, 4vw, 2.6rem); line-height: 1.15; }
+h2 { font-size: 1.15rem; }
+header p { margin-top: 6px; color: #3e514b; }
+a { color: var(--verde); font-weight: 650; }
+.resumo, .formularios { display: grid; gap: 12px; }
+.resumo { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 24px 0 0; }
+.resumo div { background: #dcefe3; border-radius: 8px; padding: 12px; }
+dd { font-size: 1.65rem; font-weight: 700; margin: 0; }
+#aviso { min-height: 36px; padding: 5px 0; }
+#aviso.erro { color: #9b221f; }
+.formularios { grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); }
+form, .painel { padding: 18px; background: white; border: 1px solid var(--borda); border-radius: 10px; }
+form { display: grid; gap: 10px; align-content: start; }
+label { display: grid; gap: 4px; font-weight: 600; }
+input, select, button { font: inherit; }
+input, select { width: 100%; border: 1px solid #84988f; border-radius: 6px; padding: 7px 10px; background: white; color: inherit; }
+button { justify-self: start; border: 0; border-radius: 6px; background: var(--verde); color: white; padding: 8px 13px; cursor: pointer; }
+button:disabled { opacity: .65; cursor: default; }
+:focus-visible { outline: 3px solid #357f62; outline-offset: 2px; }
+.painel { margin-top: 12px; }
+.tabela { margin-top: 12px; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--borda); vertical-align: middle; }
+td, li { overflow-wrap: anywhere; }
+.situacao { white-space: nowrap; }
+.atrasado { font-weight: 650; color: #9b221f; }
+#inventario { list-style: none; margin: 8px 0 0; padding: 0; }
+#inventario li { padding: 8px 0; border-bottom: 1px solid var(--borda); }
